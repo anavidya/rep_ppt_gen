@@ -1,0 +1,186 @@
+# All available slide types
+# Adding a new slide type = add an entry here, no code changes needed
+
+slide_types:
+
+  - id: title
+    name: "Title Slide"
+    description: "Opening slide with title, subtitle, date and author"
+    tokens:
+      - TITLE
+      - SUBTITLE
+      - DATE
+      - AUTHOR
+
+  - id: team
+    name: "Team Mwmbers"
+    description: "Team members list with roles"
+    tokens:
+      - TITLE
+      - TEAM_LIST
+
+  - id: summary
+    name: "Summary"
+    description: "High level overview and key points"
+    tokens:
+      - HEADING
+      - SUMMARY
+      - KEY_POINT_1
+      - KEY_POINT_2
+      - KEY_POINT_3
+
+  - id: content
+    name: "Content Slide"
+    description: "General content with heading and bullet points"
+    tokens:
+      - HEADING
+      - BULLET_1
+      - BULLET_2
+      - BULLET_3
+      - BULLET_4
+
+  - id: stats
+    name: "Statistics / Data"
+    description: "Highlight key numbers and data points"
+    tokens:
+      - HEADING
+      - STAT_1
+      - STAT_LABEL_1
+      - STAT_2
+      - STAT_LABEL_2
+      - STAT_3
+      - STAT_LABEL_3
+      - DATA_SUMMARY
+
+  - id: methodology
+    name: "Methodology / Process"
+    description: "Step by step process or methodology"
+    tokens:
+      - HEADING
+      - STEP_1
+      - STEP_2
+      - STEP_3
+      - STEP_4
+
+  - id: demo
+    name: "Demo / Show and Tell"
+    description: "What was built, how it works, live demo notes"
+    tokens:
+      - HEADING
+      - WHAT_WE_BUILT
+      - HOW_IT_WORKS
+      - BULLET_1
+      - BULLET_2
+
+  - id: results
+    name: "Results / Findings"
+    description: "Outcomes, findings, or results from work"
+    tokens:
+      - HEADING
+      - BULLET_1
+      - BULLET_2
+      - BULLET_3
+      - BULLET_4
+
+  - id: next_steps
+    name: "Next Steps / Actions"
+    description: "What happens next, owners and dates"
+    tokens:
+      - HEADING
+      - ACTION_1
+      - ACTION_2
+      - ACTION_3
+      - OWNER
+      - DATE
+
+  - id: conclusion
+    name: "Conclusion"
+    description: "Closing summary and key takeaways"
+    tokens:
+      - HEADING
+      - BODY
+      - TAKEAWAY_1
+      - TAKEAWAY_2
+
+  - id: thankyou
+    name: "Thankyou"
+    description: "Thankyou and questions."
+    tokens:
+      - HEADING
+      - SUBHEADING
+  
+  - id: quote
+    name: "Quote / Highlight"
+    description: "Single impactful quote or statement"
+    tokens:
+      - QUOTE
+      - ATTRIBUTION
+
+  - id: image_focus
+    name: "Image Focus"
+    description: "Slide centred on an image with caption"
+    tokens:
+      - HEADING
+      - CAPTION
+      - IMAGE_DESCRIPTION
+
+  - id: executive_summary
+    name: "Executive Summary"
+    description: "High-level overview with key points, used in reports"
+    tokens:
+      - HEADING
+      - SUMMARY
+      - KEY_POINT_1
+      - KEY_POINT_2
+      - KEY_POINT_3
+
+
+# Layout rules per output type
+# first/last are fixed, flexible fills the middle
+
+layout_rules:
+
+  presentation:
+    first: title
+    last: conclusion
+    always_include:
+      - summary
+    flexible:
+      - content
+      - results
+      - stats
+    min_slides: 3
+    max_slides: 20
+
+  show_and_tell:
+    first: title
+    last: thankyou
+    always_include:
+      - team
+    flexible:
+      - content
+      - results
+    min_slides: 3
+    max_slides: 10
+
+  report:
+    first: title
+    last: conclusion
+    always_include:
+      - executive_summary
+      - methodology
+    flexible:
+      - content
+      - results
+      - stats
+    min_slides: 5
+    max_slides: 20
+
+  infographic:
+    first: stats
+    last: stats
+    always_include: []
+    flexible:
+      - stats
+    min_slides: 1
+    max_slides: 1

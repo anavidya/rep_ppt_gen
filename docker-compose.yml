@@ -1,0 +1,57 @@
+version: "3.9"
+
+services:
+  ollama:
+    image: ollama/ollama
+    container_name: oceanforge-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+    networks:
+      - oceanforge
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: oceanforge-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/config:/app/config
+      - ./backend/templates:/app/templates
+      - ./backend/prompts:/app/prompts
+      - ./backend/api:/app/api
+      - ./backend/utils:/app/utils
+      - ./backend/ai_generator.py:/app/ai_generator.py
+      - ./backend/main.py:/app/main.py
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    networks:
+      - oceanforge
+    depends_on:
+      - ollama
+
+  frontend:
+    image: nginx:alpine
+    container_name: oceanforge-frontend
+    ports:
+      - "3000:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+      - ./frontend/nginx.conf:/etc/nginx/nginx.conf:ro
+    restart: unless-stopped
+    networks:
+      - oceanforge
+    depends_on:
+      - backend
+
+volumes:
+  ollama_data:
+
+networks:
+  oceanforge:
+    driver: bridge

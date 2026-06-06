@@ -1,0 +1,64 @@
+# Output types available to users
+# Adding a new output type = add entry here + matching prompt file
+
+output_types:
+
+  - id: presentation
+    name: "Presentation"
+    description: "Multi-slide branded presentation"
+    icon: "📊"
+    audiences:
+      - id: stakeholder
+        name: "Stakeholder / External"
+        description: "Board, funders, external partners"
+      - id: internal
+        name: "Internal Team"
+        description: "Staff updates, team meetings"
+      - id: conference
+        name: "Conference / Academic"
+        description: "Conferences, symposia, public"
+    slide_range:
+      min: 3
+      max: 20
+      default: 7
+
+  - id: show_and_tell
+    name: "Show & Tell"
+    description: "Sprint demo or technical showcase"
+    icon: "💻"
+    audiences:
+      - id: internal
+        name: "Internal Team"
+        description: "Dev team, stakeholders"
+    slide_range:
+      min: 3
+      max: 10
+      default: 5
+
+  - id: report
+    name: "Report"
+    description: "Structured written report"
+    icon: "📄"
+    hide_slide_count: true
+    audiences:
+      - id: stakeholder
+        name: "Stakeholder / External"
+        description: "Formal report for external use"
+      - id: internal
+        name: "Internal"
+        description: "Internal report or briefing"
+
+
+  - id: infographic
+    name: "Infographic"
+    description: "Single page visual data summary"
+    icon: "📈"
+    hide_slide_count: true
+    audiences:
+      - id: public
+        name: "Public / General"
+        description: "Social media, website, general public"
+      - id: stakeholder
+        name: "Stakeholder"
+        description: "Executive summary, board pack"
+

@@ -1,0 +1,24 @@
+app:
+  name: "OceanForge Comms Tool"
+  version: "2.0.0"
+  description: "AI-powered branded content generator"
+
+ai:
+  provider: "ollama"           # "ollama" or "claude"
+  ollama_url: "http://ollama:11434"
+  ollama_model: "phi3.5"
+  claude_model: "claude-sonnet-4-20250514"
+  max_tokens: 4000
+  temperature: 0.3
+
+output:
+  formats:
+    - id: "pptx"
+      name: "PowerPoint Presentation"
+      extension: ".pptx"
+    - id: "report"
+      name: "Word Report"
+      extension: ".docx"
+    - id: "infographic"
+      name: "Ingrographic Word Report"
+      extension: ".docx"
